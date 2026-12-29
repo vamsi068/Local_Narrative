@@ -497,7 +497,7 @@ insert into public.site_settings (
   'https://x.com/localnarrative',
   'https://youtube.com/@localnarrative',
   '© 2025 Local Narrative Café. All rights reserved.',
-  'Made with care, brewed with love.',
+  'Developed by Thirumani IT Solutions',
   '₹',
   'Visit Us',
   'Stay in the loop.',

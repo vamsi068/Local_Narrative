@@ -152,16 +152,18 @@ class CafeTopNavBar extends StatelessWidget {
                   vertical: 9,
                 ),
               ),
-              const SizedBox(width: 10),
-              IconButton(
-                tooltip: 'Menu',
-                onPressed: onOpenDrawer,
-                icon: const Icon(
-                  Icons.drag_handle_rounded,
-                  color: AppColors.forest,
-                  size: 24,
+              if (!isDesktop) ...[
+                const SizedBox(width: 8),
+                IconButton(
+                  tooltip: 'Menu',
+                  onPressed: onOpenDrawer,
+                  icon: const Icon(
+                    Icons.menu_rounded,
+                    color: AppColors.forest,
+                    size: 22,
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
@@ -305,33 +307,68 @@ class _CafeFullFooterState extends State<CafeFullFooter> {
                   height: 1,
                 ),
                 const SizedBox(height: 16),
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  runAlignment: WrapAlignment.center,
-                  spacing: 16,
-                  runSpacing: 8,
-                  children: [
-                    Text(
-                      s.copyrightText,
-                      style: AppTheme.sans(
-                        size: 12,
-                        color: AppColors.creamCard.withValues(alpha: 0.65),
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 16,
+                    runSpacing: 8,
+                    children: [
+                      Text(
+                        s.copyrightText,
+                        style: AppTheme.sans(
+                          size: 12,
+                          color: AppColors.creamCard.withValues(alpha: 0.65),
+                        ),
                       ),
-                    ),
-                    Text(
-                      s.footerNote,
-                      style: AppTheme.sans(
-                        size: 12,
-                        color: AppColors.creamCard.withValues(alpha: 0.65),
-                      ),
-                    ),
-                  ],
+                      _buildFooterCredit(s.footerNote),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildFooterCredit(String note) {
+    final lower = note.toLowerCase();
+    const prefix = 'developed by ';
+    if (lower.startsWith(prefix) && note.length > prefix.length) {
+      final labelPart = note.substring(0, prefix.length);
+      final brandPart = note.substring(prefix.length);
+      return RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(
+              text: labelPart,
+              style: AppTheme.sans(
+                size: 12.5,
+                color: AppColors.creamCard.withValues(alpha: 0.72),
+              ),
+            ),
+            TextSpan(
+              text: brandPart,
+              style: AppTheme.serif(
+                size: 14.5,
+                weight: FontWeight.w700,
+                color: const Color(0xFFE5C675),
+                letterSpacing: 0.2,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return Text(
+      note,
+      style: AppTheme.sans(
+        size: 12,
+        color: AppColors.creamCard.withValues(alpha: 0.65),
+      ),
     );
   }
 
