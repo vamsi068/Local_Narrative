@@ -153,9 +153,9 @@ class OffersPage extends StatelessWidget {
             PageContainer(
               padding: const EdgeInsets.only(left: 28, right: 28, bottom: 32),
               child: isDesktop
-                  ? SizedBox(
-                      height: 238,
+                  ? IntrinsicHeight(
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: List.generate(data.events.length, (i) {
                           return Expanded(
                             flex: i == 1 ? 36 : 32,
@@ -174,10 +174,7 @@ class OffersPage extends StatelessWidget {
                       children: data.events
                           .map((ev) => Padding(
                                 padding: const EdgeInsets.only(bottom: 16),
-                                child: SizedBox(
-                                  height: 250,
-                                  child: _eventCard(ev, settings),
-                                ),
+                                child: _eventCard(ev, settings),
                               ))
                           .toList(),
                     ),
@@ -637,189 +634,210 @@ class OffersPage extends StatelessWidget {
 
   Widget _eventCard(EventCardModel ev, SiteSettingsModel settings) {
     if (ev.cardStyle == 'photo_dark') {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (ev.imageUrl != null) AppNetworkImage(url: ev.imageUrl!),
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.2),
-                    Colors.black.withValues(alpha: 0.78),
+      return ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 284),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            children: [
+              if (ev.imageUrl != null)
+                Positioned.fill(child: AppNetworkImage(url: ev.imageUrl!)),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.2),
+                        Colors.black.withValues(alpha: 0.78),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      ev.eyebrow,
+                      style: AppTheme.sans(
+                        size: 10.5,
+                        weight: FontWeight.w600,
+                        color: AppColors.creamPill,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      ev.title,
+                      style:
+                          AppTheme.serif(size: 25, color: AppColors.creamCard),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      ev.description,
+                      style: AppTheme.sans(
+                        size: 12,
+                        color: AppColors.creamCard.withValues(alpha: 0.85),
+                        height: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        if (ev.schedulePill != null)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: AppColors.creamCard,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              ev.schedulePill!,
+                              style: AppTheme.sans(
+                                size: 11.5,
+                                weight: FontWeight.w600,
+                                color: AppColors.forest,
+                              ),
+                            ),
+                          ),
+                        InkWell(
+                          onTap: onBookEvent,
+                          child: Container(
+                            width: 30,
+                            height: 30,
+                            decoration: const BoxDecoration(
+                              color: AppColors.creamCard,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.arrow_forward_rounded,
+                                size: 16, color: AppColors.forest),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    ev.eyebrow,
-                    style: AppTheme.sans(
-                      size: 10.5,
-                      weight: FontWeight.w600,
-                      color: AppColors.creamPill,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    ev.title,
-                    style:
-                        AppTheme.serif(size: 25, color: AppColors.creamCard),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    ev.description,
-                    style: AppTheme.sans(
-                      size: 12,
-                      color: AppColors.creamCard.withValues(alpha: 0.85),
-                      height: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      if (ev.schedulePill != null)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: AppColors.creamCard,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            ev.schedulePill!,
-                            style: AppTheme.sans(
-                              size: 11.5,
-                              weight: FontWeight.w600,
-                              color: AppColors.forest,
-                            ),
-                          ),
-                        ),
-                      InkWell(
-                        onTap: onBookEvent,
-                        child: Container(
-                          width: 30,
-                          height: 30,
-                          decoration: const BoxDecoration(
-                            color: AppColors.creamCard,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(Icons.arrow_forward_rounded,
-                              size: 16, color: AppColors.forest),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }
 
     if (ev.cardStyle == 'celebrate_light') {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (ev.imageUrl != null) AppNetworkImage(url: ev.imageUrl!),
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.creamCard.withValues(alpha: 0.96),
-                    AppColors.creamCard.withValues(alpha: 0.88),
-                    AppColors.creamCard.withValues(alpha: 0.12),
-                  ],
-                  stops: const [0.0, 0.56, 1.0],
+      return ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 284),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            children: [
+              if (ev.imageUrl != null)
+                Positioned.fill(child: AppNetworkImage(url: ev.imageUrl!)),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        AppColors.creamCard.withValues(alpha: 0.96),
+                        AppColors.creamCard.withValues(alpha: 0.88),
+                        AppColors.creamCard.withValues(alpha: 0.14),
+                      ],
+                      stops: const [0.0, 0.56, 1.0],
+                    ),
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: AppColors.creamSoft,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      ev.eyebrow,
-                      style: AppTheme.sans(
-                        size: 10,
-                        weight: FontWeight.w700,
-                        color: AppColors.forest,
-                        letterSpacing: 1.2,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    ev.title,
-                    style: AppTheme.serif(size: 22, color: AppColors.forest),
-                  ),
-                  const SizedBox(height: 5),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 260),
-                    child: Text(
-                      ev.description,
-                      style: AppTheme.sans(
-                          size: 11.8, color: AppColors.textBody, height: 1.4),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  ...ev.highlights.map((h) => Padding(
-                        padding: const EdgeInsets.only(bottom: 3),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.check_box_outlined,
-                                size: 13, color: AppColors.terracotta),
-                            const SizedBox(width: 6),
-                            Text(
-                              h,
-                              style: AppTheme.sans(
-                                  size: 11.5, color: AppColors.forest),
+              Padding(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.creamSoft,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            ev.eyebrow,
+                            style: AppTheme.sans(
+                              size: 10,
+                              weight: FontWeight.w700,
+                              color: AppColors.forest,
+                              letterSpacing: 1.2,
                             ),
-                          ],
+                          ),
                         ),
-                      )),
-                  const Spacer(),
-                  if (ev.ctaLabel != null)
-                    ForestPillButton(
-                      label: ev.ctaLabel!,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
-                      onPressed: onBookEvent,
+                        const SizedBox(height: 8),
+                        Text(
+                          ev.title,
+                          style:
+                              AppTheme.serif(size: 22, color: AppColors.forest),
+                        ),
+                        const SizedBox(height: 5),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 270),
+                          child: Text(
+                            ev.description,
+                            style: AppTheme.sans(
+                                size: 11.8,
+                                color: AppColors.textBody,
+                                height: 1.4),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ...ev.highlights.map((h) => Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.check_box_outlined,
+                                      size: 13, color: AppColors.terracotta),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    h,
+                                    style: AppTheme.sans(
+                                        size: 11.5, color: AppColors.forest),
+                                  ),
+                                ],
+                              ),
+                            )),
+                      ],
                     ),
-                ],
+                    const SizedBox(height: 16),
+                    if (ev.ctaLabel != null)
+                      ForestPillButton(
+                        label: ev.ctaLabel!,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 9),
+                        onPressed: onBookEvent,
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }
 
     // forest_solid ("Your Story, Our Space.")
     return Container(
-      padding: const EdgeInsets.all(20),
+      constraints: const BoxConstraints(minHeight: 284),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: AppColors.forest,
         borderRadius: BorderRadius.circular(20),
@@ -836,39 +854,48 @@ class OffersPage extends StatelessWidget {
             ),
           ),
           Column(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                ev.eyebrow,
-                style: AppTheme.sans(
-                  size: 10.5,
-                  weight: FontWeight.w600,
-                  color: AppColors.creamPill.withValues(alpha: 0.8),
-                  letterSpacing: 1.4,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ev.eyebrow,
+                    style: AppTheme.sans(
+                      size: 10.5,
+                      weight: FontWeight.w600,
+                      color: AppColors.creamPill.withValues(alpha: 0.8),
+                      letterSpacing: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    ev.title,
+                    style:
+                        AppTheme.serif(size: 24, color: AppColors.creamCard),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    ev.description,
+                    style: AppTheme.sans(
+                      size: 11.8,
+                      color: AppColors.creamCard.withValues(alpha: 0.82),
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _darkInfoLine(
+                      Icons.location_on_outlined, settings.shortAddress),
+                  const SizedBox(height: 5),
+                  _darkInfoLine(Icons.schedule_outlined,
+                      '${settings.openingHoursLabel} • ${settings.openingHoursTime}'),
+                  const SizedBox(height: 5),
+                  _darkInfoLine(Icons.phone_outlined, settings.phonePrimary),
+                ],
               ),
-              const SizedBox(height: 6),
-              Text(
-                ev.title,
-                style: AppTheme.serif(size: 24, color: AppColors.creamCard),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                ev.description,
-                style: AppTheme.sans(
-                  size: 11.8,
-                  color: AppColors.creamCard.withValues(alpha: 0.82),
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 12),
-              _darkInfoLine(Icons.location_on_outlined, settings.shortAddress),
-              const SizedBox(height: 4),
-              _darkInfoLine(Icons.schedule_outlined,
-                  '${settings.openingHoursLabel} • ${settings.openingHoursTime}'),
-              const SizedBox(height: 4),
-              _darkInfoLine(Icons.phone_outlined, settings.phonePrimary),
-              const Spacer(),
+              const SizedBox(height: 16),
               if (ev.ctaLabel != null)
                 ForestPillButton(
                   label: ev.ctaLabel!,

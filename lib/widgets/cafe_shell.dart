@@ -68,8 +68,9 @@ class CafeTopNavBar extends StatelessWidget {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                item.label,
+                              AnimatedDefaultTextStyle(
+                                duration: const Duration(milliseconds: 260),
+                                curve: Curves.easeOutCubic,
                                 style: AppTheme.sans(
                                   size: 13.5,
                                   weight: isActive
@@ -79,10 +80,12 @@ class CafeTopNavBar extends StatelessWidget {
                                       ? AppColors.forest
                                       : AppColors.textBody,
                                 ),
+                                child: Text(item.label),
                               ),
                               const SizedBox(height: 4),
                               AnimatedContainer(
-                                duration: const Duration(milliseconds: 180),
+                                duration: const Duration(milliseconds: 260),
+                                curve: Curves.easeOutCubic,
                                 height: 2,
                                 width: isActive ? 34 : 0,
                                 decoration: BoxDecoration(
@@ -100,59 +103,47 @@ class CafeTopNavBar extends StatelessWidget {
                 const Spacer(),
               ] else
                 const Spacer(),
-              if (activeSlug == 'menu' || cartCount > 0) ...[
-                if (onSearchTap != null && activeSlug == 'menu')
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
                   IconButton(
-                    tooltip: 'Search Menu',
-                    onPressed: onSearchTap,
+                    tooltip: 'Your Order Bag',
+                    onPressed: onOpenCart,
                     icon: const Icon(
-                      Icons.search_rounded,
+                      Icons.shopping_bag_outlined,
                       color: AppColors.forest,
                       size: 20,
                     ),
                   ),
-                Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    IconButton(
-                      tooltip: 'Your Order Bag',
-                      onPressed: onOpenCart,
-                      icon: const Icon(
-                        Icons.shopping_bag_outlined,
-                        color: AppColors.forest,
-                        size: 20,
-                      ),
-                    ),
-                    if (cartCount > 0)
-                      Positioned(
-                        right: 4,
-                        top: 4,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: const BoxDecoration(
-                            color: AppColors.terracotta,
-                            shape: BoxShape.circle,
-                          ),
-                          constraints: const BoxConstraints(
-                            minWidth: 18,
-                            minHeight: 18,
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            '$cartCount',
-                            style: AppTheme.sans(
-                              size: 10,
-                              weight: FontWeight.w700,
-                              color: Colors.white,
-                              height: 1,
-                            ),
+                  if (cartCount > 0)
+                    Positioned(
+                      right: 4,
+                      top: 4,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: const BoxDecoration(
+                          color: AppColors.terracotta,
+                          shape: BoxShape.circle,
+                        ),
+                        constraints: const BoxConstraints(
+                          minWidth: 18,
+                          minHeight: 18,
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          '$cartCount',
+                          style: AppTheme.sans(
+                            size: 10,
+                            weight: FontWeight.w700,
+                            color: Colors.white,
+                            height: 1,
                           ),
                         ),
                       ),
-                  ],
-                ),
-                const SizedBox(width: 6),
-              ],
+                    ),
+                ],
+              ),
+              const SizedBox(width: 6),
               ForestPillButton(
                 label: settings.ctaButtonLabel,
                 onPressed: () => onNavigate('book_table'),

@@ -100,15 +100,17 @@ class _CafeRootShellState extends State<CafeRootShell> {
   }
 
   void _navigateTo(String slug, {String? contactSubject}) {
-    setState(() {
-      _activeSlug = slug;
-      _contactPrefillSubject = contactSubject;
-    });
+    if (slug != _activeSlug || contactSubject != _contactPrefillSubject) {
+      setState(() {
+        _activeSlug = slug;
+        _contactPrefillSubject = contactSubject;
+      });
+    }
     if (_scrollController.hasClients) {
       _scrollController.animateTo(
         0,
-        duration: const Duration(milliseconds: 280),
-        curve: Curves.easeOut,
+        duration: const Duration(milliseconds: 360),
+        curve: Curves.easeOutCubic,
       );
     }
   }
@@ -252,10 +254,52 @@ class _CafeRootShellState extends State<CafeRootShell> {
               Expanded(
                 child: SingleChildScrollView(
                   controller: _scrollController,
+                  physics: const BouncingScrollPhysics(
+                    parent: AlwaysScrollableScrollPhysics(),
+                  ),
                   child: Column(
                     children: [
-                      _buildActivePage(bundle),
-                      _buildFooterForActivePage(bundle),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 380),
+                        reverseDuration: const Duration(milliseconds: 200),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        layoutBuilder: (currentChild, previousChildren) {
+                          return Stack(
+                            alignment: Alignment.topCenter,
+                            children: [
+                              ...previousChildren,
+                              ?currentChild,
+                            ],
+                          );
+                        },
+                        transitionBuilder: (child, animation) {
+                          final slide = Tween<Offset>(
+                            begin: const Offset(0, 0.015),
+                            end: Offset.zero,
+                          ).animate(CurvedAnimation(
+                            parent: animation,
+                            curve: Curves.easeOutCubic,
+                          ));
+                          return FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(
+                              position: slide,
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: KeyedSubtree(
+                          key: ValueKey('$_activeSlug:${_contactPrefillSubject ?? ''}'),
+                          child: _buildActivePage(bundle),
+                        ),
+                      ),
+                      CafeFullFooter(
+                        settings: bundle.settings,
+                        repository: widget.repository,
+                        onNavigate: (slug) => _navigateTo(slug),
+                        showValueStrip: true,
+                      ),
                     ],
                   ),
                 ),
@@ -327,32 +371,6 @@ class _CafeRootShellState extends State<CafeRootShell> {
           onNavigate: (slug) => _navigateTo(slug),
         );
     }
-  }
-
-  Widget _buildFooterForActivePage(AppDataBundle bundle) {
-    if (_activeSlug == 'book_table' ||
-        _activeSlug == 'gallery' ||
-        _activeSlug == 'offers') {
-      return CafeCompactFooterBar(
-        settings: bundle.settings,
-        onNavigate: (slug) => _navigateTo(slug),
-        onBackToTop: () {
-          if (_scrollController.hasClients) {
-            _scrollController.animateTo(
-              0,
-              duration: const Duration(milliseconds: 350),
-              curve: Curves.easeOut,
-            );
-          }
-        },
-      );
-    }
-    return CafeFullFooter(
-      settings: bundle.settings,
-      repository: widget.repository,
-      onNavigate: (slug) => _navigateTo(slug),
-      showValueStrip: _activeSlug == 'contact' || _activeSlug == 'home',
-    );
   }
 
   Widget _buildDrawer(SiteSettingsModel settings) {

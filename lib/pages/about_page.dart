@@ -192,13 +192,16 @@ class AboutPage extends StatelessWidget {
               padding: const EdgeInsets.only(
                   left: 28, right: 28, bottom: 40),
               child: isDesktop
-                  ? SizedBox(
-                      height: 210,
+                  ? IntrinsicHeight(
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Expanded(
                             flex: 56,
-                            child: _visitPhotoCard(page, settings),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 224),
+                              child: _visitPhotoCard(page, settings),
+                            ),
                           ),
                           const SizedBox(width: 20),
                           Expanded(

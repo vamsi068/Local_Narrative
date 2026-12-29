@@ -856,116 +856,140 @@ class _ReviewsPageState extends State<ReviewsPage> {
       ),
       clipBehavior: Clip.antiAlias,
       child: isDesktop
-          ? SizedBox(
-              height: 116,
-              child: Row(
+          ? ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 126),
+              child: Stack(
                 children: [
-                  Expanded(
-                    flex: 52,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        if (bannerImg.isNotEmpty)
-                          AppNetworkImage(url: bannerImg),
-                        Container(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Colors.black.withValues(alpha: 0.12),
-                                AppColors.forest.withValues(alpha: 0.90),
-                                AppColors.creamSoft,
-                              ],
-                              stops: const [0.0, 0.45, 1.0],
-                            ),
-                          ),
+                  if (bannerImg.isNotEmpty)
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: 640,
+                      child: AppNetworkImage(
+                        url: bannerImg,
+                        fit: BoxFit.cover,
+                        alignment: const Alignment(0, -0.15),
+                      ),
+                    ),
+                  // Seamless full-banner gradient (no center split seam!)
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.black.withValues(alpha: 0.05),
+                            AppColors.forest.withValues(alpha: 0.88),
+                            AppColors.forest.withValues(alpha: 0.78),
+                            AppColors.creamSoft,
+                            AppColors.creamSoft,
+                          ],
+                          stops: const [0.0, 0.21, 0.39, 0.54, 1.0],
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 210, right: 20),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                page.extra('banner_title'),
-                                style: AppTheme.serif(
-                                  size: 22,
-                                  color: AppColors.creamCard,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                page.extra('banner_subtitle'),
-                                style: AppTheme.sans(
-                                  size: 12.5,
-                                  color: AppColors.creamCard
-                                      .withValues(alpha: 0.85),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                  Expanded(
-                    flex: 48,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          RichText(
-                            textAlign: TextAlign.center,
-                            text: TextSpan(
-                              style: AppTheme.serif(
-                                size: 22,
-                                color: AppColors.forest,
-                              ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 22),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 52,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 215, right: 24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                TextSpan(
-                                  text: '${page.extra('banner_right_regular')} ',
-                                ),
-                                TextSpan(
-                                  text: page.extra('banner_right_accent'),
+                                Text(
+                                  page.extra('banner_title'),
                                   style: AppTheme.serif(
-                                    size: 22,
-                                    style: FontStyle.italic,
-                                    color: AppColors.terracotta,
+                                    size: 23,
+                                    color: AppColors.creamCard,
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  page.extra('banner_subtitle'),
+                                  style: AppTheme.sans(
+                                    size: 12.5,
+                                    color: AppColors.creamCard
+                                        .withValues(alpha: 0.88),
+                                    height: 1.4,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          const SizedBox(height: 12),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              ForestPillButton(
-                                label: page.extra('banner_primary_cta'),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 18, vertical: 10),
-                                onPressed: _openWriteReviewDialog,
-                              ),
-                              const SizedBox(width: 12),
-                              ForestPillButton(
-                                label: page.extra('banner_secondary_cta'),
-                                outlined: true,
-                                showArrow: false,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 18, vertical: 10),
-                                onPressed: () async {
-                                  final uri =
-                                      Uri.tryParse(settings.googleReviewUrl);
-                                  if (uri != null) {
-                                    await launchUrl(uri,
-                                        mode: LaunchMode.externalApplication);
-                                  }
-                                },
-                              ),
-                            ],
+                        ),
+                        Expanded(
+                          flex: 48,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                RichText(
+                                  textAlign: TextAlign.center,
+                                  text: TextSpan(
+                                    style: AppTheme.serif(
+                                      size: 22,
+                                      color: AppColors.forest,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text:
+                                            '${page.extra('banner_right_regular')} ',
+                                      ),
+                                      TextSpan(
+                                        text: page.extra('banner_right_accent'),
+                                        style: AppTheme.serif(
+                                          size: 22,
+                                          style: FontStyle.italic,
+                                          color: AppColors.terracotta,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                Wrap(
+                                  alignment: WrapAlignment.center,
+                                  spacing: 12,
+                                  runSpacing: 8,
+                                  children: [
+                                    ForestPillButton(
+                                      label: page.extra('banner_primary_cta'),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 18, vertical: 10),
+                                      onPressed: _openWriteReviewDialog,
+                                    ),
+                                    ForestPillButton(
+                                      label: page.extra('banner_secondary_cta'),
+                                      outlined: true,
+                                      showArrow: false,
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 18, vertical: 10),
+                                      onPressed: () async {
+                                        final uri = Uri.tryParse(
+                                            settings.googleReviewUrl);
+                                        if (uri != null) {
+                                          await launchUrl(
+                                            uri,
+                                            mode:
+                                                LaunchMode.externalApplication,
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
