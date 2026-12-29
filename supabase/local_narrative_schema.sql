@@ -916,7 +916,7 @@ insert into public.events (
  'Book our green courtyard for birthdays, team catch-ups & intimate celebrations up to 30 guests.',
  null, '["Custom menu & décor", "Dedicated host", "Cake & personal touches"]'::jsonb,
  'Plan Your Event',
- 'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1000&q=85', 2),
+ 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1000&q=85', 2),
 ('forest_solid', 'HOST AT LOCAL NARRATIVE', 'Your Story, Our Space.',
  'Intimate, green and made for good conversations. Let''s craft your perfect gathering together.',
  null, '[]'::jsonb, 'Enquire Now', null, 3);

@@ -145,18 +145,22 @@ class _CafeRootShellState extends State<CafeRootShell> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(
-                width: 34,
-                height: 34,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.4,
-                  color: AppColors.forest,
-                ),
+              const LocalNarrativeLogo(
+                line1: 'LOCAL',
+                line2: 'NARRATIVE',
+                scale: 1.7,
               ),
-              const SizedBox(height: 16),
-              Text(
-                'Loading from Supabase...',
-                style: AppTheme.sans(size: 14, color: AppColors.textMuted),
+              const SizedBox(height: 22),
+              SizedBox(
+                width: 140,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: const LinearProgressIndicator(
+                    minHeight: 2.5,
+                    backgroundColor: AppColors.border,
+                    valueColor: AlwaysStoppedAnimation(AppColors.terracotta),
+                  ),
+                ),
               ),
             ],
           ),

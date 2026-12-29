@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../models/cafe_models.dart';
 import '../theme/app_theme.dart';
 
-/// Custom Local Narrative brand mark matching the screenshots:
-/// "LOCAL" + botanical coffee-bean emblem + terracotta dot
+/// Custom Local Narrative brand mark:
+/// "LOCAL" + tilted layered heart emblem
 /// "NARRATIVE"
 class LocalNarrativeLogo extends StatelessWidget {
   const LocalNarrativeLogo({
@@ -25,7 +25,6 @@ class LocalNarrativeLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textColor = light ? AppColors.creamCard : AppColors.forest;
-    final accentColor = light ? const Color(0xFFD68253) : AppColors.terracotta;
     final logo = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,15 +43,12 @@ class LocalNarrativeLogo extends StatelessWidget {
                 letterSpacing: 2.6 * scale,
               ),
             ),
-            SizedBox(width: 6 * scale),
+            SizedBox(width: 7 * scale),
             SizedBox(
-              width: 24 * scale,
-              height: 13 * scale,
+              width: 20 * scale,
+              height: 16 * scale,
               child: CustomPaint(
-                painter: _BrandLeafEmblemPainter(
-                  mainColor: textColor,
-                  dotColor: accentColor,
-                ),
+                painter: _BrandHeartEmblemPainter(color: textColor),
               ),
             ),
           ],
@@ -79,62 +75,92 @@ class LocalNarrativeLogo extends StatelessWidget {
   }
 }
 
-class _BrandLeafEmblemPainter extends CustomPainter {
-  _BrandLeafEmblemPainter({required this.mainColor, required this.dotColor});
+class _BrandHeartEmblemPainter extends CustomPainter {
+  _BrandHeartEmblemPainter({required this.color});
 
-  final Color mainColor;
-  final Color dotColor;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
     final paint = Paint()
-      ..color = mainColor
-      ..style = PaintingStyle.fill;
+      ..color = color
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
 
-    // Stylized botanical leaf / coffee bean silhouette
-    final path = Path()
-      ..moveTo(size.width * 0.08, size.height * 0.85)
+    // Primary tilted organic heart pointing toward bottom-left
+    final heart = Path()
+      ..moveTo(w * 0.14, h * 0.86)
       ..cubicTo(
-        size.width * 0.04,
-        size.height * 0.20,
-        size.width * 0.35,
-        size.height * 0.05,
-        size.width * 0.56,
-        size.height * 0.36,
+        w * 0.04,
+        h * 0.44,
+        w * 0.10,
+        h * 0.12,
+        w * 0.34,
+        h * 0.08,
       )
       ..cubicTo(
-        size.width * 0.72,
-        size.height * 0.60,
-        size.width * 0.50,
-        size.height * 0.98,
-        size.width * 0.08,
-        size.height * 0.85,
+        w * 0.54,
+        h * 0.05,
+        w * 0.62,
+        h * 0.22,
+        w * 0.60,
+        h * 0.36,
+      )
+      ..cubicTo(
+        w * 0.78,
+        h * 0.34,
+        w * 0.88,
+        h * 0.56,
+        w * 0.76,
+        h * 0.74,
+      )
+      ..cubicTo(
+        w * 0.62,
+        h * 0.93,
+        w * 0.34,
+        h * 0.93,
+        w * 0.14,
+        h * 0.86,
       )
       ..close();
-    canvas.drawPath(path, paint);
+    canvas.drawPath(heart, paint);
 
-    // Subtle cream vein
-    final vein = Paint()
-      ..color = dotColor.withValues(alpha: 0.45)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
-    canvas.drawLine(
-      Offset(size.width * 0.16, size.height * 0.78),
-      Offset(size.width * 0.45, size.height * 0.40),
-      vein,
-    );
-
-    // Terracotta berry dot
-    canvas.drawCircle(
-      Offset(size.width * 0.84, size.height * 0.60),
-      size.height * 0.22,
-      Paint()..color = dotColor,
-    );
+    // Secondary crescent echo hugging the upper-right lobe
+    final crescent = Path()
+      ..moveTo(w * 0.64, h * 0.30)
+      ..cubicTo(
+        w * 0.80,
+        h * 0.16,
+        w * 1.01,
+        h * 0.32,
+        w * 0.96,
+        h * 0.55,
+      )
+      ..cubicTo(
+        w * 0.93,
+        h * 0.66,
+        w * 0.87,
+        h * 0.72,
+        w * 0.82,
+        h * 0.75,
+      )
+      ..cubicTo(
+        w * 0.88,
+        h * 0.58,
+        w * 0.84,
+        h * 0.36,
+        w * 0.64,
+        h * 0.30,
+      )
+      ..close();
+    canvas.drawPath(crescent, paint);
   }
 
   @override
-  bool shouldRepaint(covariant _BrandLeafEmblemPainter oldDelegate) =>
-      oldDelegate.mainColor != mainColor || oldDelegate.dotColor != dotColor;
+  bool shouldRepaint(covariant _BrandHeartEmblemPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 /// Hand-drawn terracotta curved underline swoosh beneath italic hero words

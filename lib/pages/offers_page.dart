@@ -744,12 +744,14 @@ class OffersPage extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
+                      begin: Alignment.topRight,
+                      end: Alignment.bottomLeft,
                       colors: [
-                        AppColors.creamCard.withValues(alpha: 0.96),
-                        AppColors.creamCard.withValues(alpha: 0.88),
-                        AppColors.creamCard.withValues(alpha: 0.14),
+                        Colors.black.withValues(alpha: 0.25),
+                        const Color(0xFF1A281F).withValues(alpha: 0.72),
+                        Colors.black.withValues(alpha: 0.86),
                       ],
-                      stops: const [0.0, 0.56, 1.0],
+                      stops: const [0.0, 0.48, 1.0],
                     ),
                   ),
                 ),
@@ -764,38 +766,32 @@ class OffersPage extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.creamSoft,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            ev.eyebrow,
-                            style: AppTheme.sans(
-                              size: 10,
-                              weight: FontWeight.w700,
-                              color: AppColors.forest,
-                              letterSpacing: 1.2,
-                            ),
+                        Text(
+                          ev.eyebrow,
+                          style: AppTheme.sans(
+                            size: 10.5,
+                            weight: FontWeight.w600,
+                            color: AppColors.creamPill,
+                            letterSpacing: 1.5,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 6),
                         Text(
                           ev.title,
-                          style:
-                              AppTheme.serif(size: 22, color: AppColors.forest),
+                          style: AppTheme.serif(
+                              size: 24, color: AppColors.creamCard),
                         ),
-                        const SizedBox(height: 5),
+                        const SizedBox(height: 6),
                         ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 270),
+                          constraints: const BoxConstraints(maxWidth: 280),
                           child: Text(
                             ev.description,
                             style: AppTheme.sans(
-                                size: 11.8,
-                                color: AppColors.textBody,
-                                height: 1.4),
+                              size: 12,
+                              color:
+                                  AppColors.creamCard.withValues(alpha: 0.88),
+                              height: 1.4,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -804,13 +800,16 @@ class OffersPage extends StatelessWidget {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.check_box_outlined,
-                                      size: 13, color: AppColors.terracotta),
-                                  const SizedBox(width: 6),
+                                  const Icon(Icons.check_circle_outline_rounded,
+                                      size: 14, color: Color(0xFFE08B58)),
+                                  const SizedBox(width: 7),
                                   Text(
                                     h,
                                     style: AppTheme.sans(
-                                        size: 11.5, color: AppColors.forest),
+                                      size: 11.8,
+                                      weight: FontWeight.w500,
+                                      color: AppColors.creamCard,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -821,6 +820,7 @@ class OffersPage extends StatelessWidget {
                     if (ev.ctaLabel != null)
                       ForestPillButton(
                         label: ev.ctaLabel!,
+                        light: true,
                         padding: const EdgeInsets.symmetric(
                             horizontal: 18, vertical: 9),
                         onPressed: onBookEvent,
